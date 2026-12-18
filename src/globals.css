@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Colour tokens. The starter values are a neutral placeholder that the
+       first build tunes to the brief; after that they are the site's palette.
+       Components use the tokens rather than hardcoded hex values. */
+    --background: 0 0% 100%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    --primary: 240 10% 12%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 12%;
+
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 40%;
+
+    --accent: 240 5% 94%;
+    --accent-foreground: 240 10% 12%;
+
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 240 5% 55%;
+
+    --radius: 0.625rem;
+
+    /* Font roles. The starter project uses the system UI stack for both; the
+       first build sets a display + body pair here (its font <link> goes in
+       index.html). After that they are the site's fonts. */
+    --font-display: "Playfair Display", serif;
+    --font-sans: "Inter", sans-serif;
+
+    --sidebar-background: 40 30% 96%;
+    --sidebar-foreground: 24 8% 26%;
+    --sidebar-primary: 20 14% 13%;
+    --sidebar-primary-foreground: 40 33% 98%;
+    --sidebar-accent: 36 22% 92%;
+    --sidebar-accent-foreground: 20 14% 13%;
+    --sidebar-border: 34 18% 87%;
+    --sidebar-ring: 24 30% 45%;
+  }
+
+  .dark {
+    /* Dark counterpart of the light tokens above. */
+    --background: 240 10% 6%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 8% 9%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 8% 9%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 95%;
+    --primary-foreground: 240 10% 9%;
+
+    --secondary: 240 5% 16%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 240 5% 16%;
+    --muted-foreground: 240 5% 62%;
+
+    --accent: 240 5% 20%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 240 5% 18%;
+    --input: 240 5% 18%;
+    --ring: 240 5% 60%;
+
+    --sidebar-background: 240 8% 9%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 0 0% 95%;
+    --sidebar-primary-foreground: 240 10% 9%;
+    --sidebar-accent: 240 5% 16%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 240 5% 18%;
+    --sidebar-ring: 240 5% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headings use the display role (--font-display). */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* webura:design-tokens start — managed by design_token_apply; edit the values, keep the markers */
+:root {
+  --brand-primary: #101D32;
+  --brand-accent: #C9A96E;
+  --brand-radius-lg: 8px;
+  --brand-shadow-card: 0 10px 30px rgb(0 0 0 / 0.08);
+  --brand-space-section-y: 4rem;
+  --primary: 217 52% 13%;
+  --primary-foreground: 0 0% 98%;
+  --ring: 217 52% 13%;
+  --accent: 39 46% 61%;
+  --accent-foreground: 240 6% 10%;
+  --radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-shadow-card: 0 10px 40px rgb(0 0 0 / 0.45);
+  }
+}
+/* webura:design-tokens end */

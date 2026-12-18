@@ -1,0 +1,56 @@
+@keyframes wl-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes wl-marquee-scroll-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+/* Longhands only, so the reverse / pause utilities on the same element still apply. */
+.wl-marquee-track,
+.wl-marquee-track-vertical {
+  animation-duration: var(--duration, 40s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.wl-marquee-track {
+  animation-name: wl-marquee-scroll;
+}
+
+.wl-marquee-track-vertical {
+  animation-name: wl-marquee-scroll-vertical;
+}
+
+.wl-marquee[data-paused] .wl-marquee-track,
+.wl-marquee[data-paused] .wl-marquee-track-vertical {
+  animation-play-state: paused;
+}
+
+/* Reduced motion: no scroll; one copy, wrapped so every item stays visible. */
+@media (prefers-reduced-motion: reduce) {
+  .wl-marquee-track,
+  .wl-marquee-track-vertical {
+    animation-name: none;
+  }
+  .wl-marquee > .wl-marquee-track {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  .wl-marquee > .wl-marquee-track ~ .wl-marquee-track,
+  .wl-marquee > .wl-marquee-track-vertical ~ .wl-marquee-track-vertical {
+    display: none;
+  }
+}
